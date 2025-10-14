@@ -45,7 +45,7 @@ class AutoRun:
             self.boy.dir *= -1
             self.boy.face_dir *= -1
         self.boy.frame = (self.boy.frame + 1) % 8
-        self.boy.x += self.boy.dir * 10
+        self.boy.x += self.boy.dir * 20
 
     def draw(self):
         if self.boy.face_dir == 1: # right
