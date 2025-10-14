@@ -32,6 +32,7 @@ class AutoRun:
         self.boy = boy
 
     def enter(self, e):
+        self.boy.dir = 0
         self.boy.wait_start_time = get_time()
 
 
