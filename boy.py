@@ -32,13 +32,15 @@ class AutoRun:
         self.boy = boy
 
     def enter(self, e):
-        if a_down(e):
-            pass
+        self.boy.wait_start_time = get_time()
+
 
     def exit(self, e):
         pass
 
     def do(self):
+        if get_time() - self.boy.wait_start_time > 5.0:
+            self.boy.state_machine.handle_state_event(('TIME_OUT', None))
         if self.boy.x > 780:
             self.boy.face_dir = -1
         elif self.boy.x < 20:
