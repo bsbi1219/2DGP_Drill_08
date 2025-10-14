@@ -133,6 +133,7 @@ class Boy:
         self.IDLE = Idle(self)
         self.SLEEP = Sleep(self) # 새로운 Sleep 상태 생성
         self.RUN = Run(self)
+        self.AUTORUN = AutoRun(self)
         self.state_machine = StateMachine(
             self.IDLE,
             {
