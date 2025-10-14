@@ -32,9 +32,8 @@ class AutoRun:
         self.boy = boy
 
     def enter(self, e):
-        self.boy.dir = 0
+        self.boy.dir = self.boy.face_dir = 1
         self.boy.wait_start_time = get_time()
-
 
     def exit(self, e):
         pass
@@ -43,6 +42,7 @@ class AutoRun:
         if get_time() - self.boy.wait_start_time > 5.0:
             self.boy.state_machine.handle_state_event(('TIME_OUT', None))
         if self.boy.x > 780 or self.boy.x < 20:
+            self.boy.dir *= -1
             self.boy.face_dir *= -1
         self.boy.frame = (self.boy.frame + 1) % 8
         self.boy.x += self.boy.dir * 10
@@ -141,7 +141,7 @@ class Boy:
                 self.SLEEP : {space_down : self.IDLE},
                 self.IDLE : {time_out : self.SLEEP, right_down : self.RUN, left_down : self.RUN, right_up : self.RUN, left_up : self.RUN, a_down : self.AUTORUN},
                 self.RUN : {right_up : self.IDLE, left_up : self.IDLE, right_down : self.IDLE, left_down : self.IDLE},
-                self.AUTORUN : {right_down : self.IDLE, left_down : self.IDLE, time_out : self.IDLE}
+                self.AUTORUN : {right_down : self.IDLE, left_down : self.IDLE, right_up : self.IDLE, left_up : self.IDLE, time_out : self.IDLE}
             }
         )
     def update(self):
