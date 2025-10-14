@@ -3,6 +3,7 @@ from event_to_string import event_to_string
 class StateMachine:
     def __init__(self, start_state, rules):
         self.cur_state = start_state
+        self.prev_state = start_state
         self.rules = rules
         self.cur_state.enter(('START', None))
 

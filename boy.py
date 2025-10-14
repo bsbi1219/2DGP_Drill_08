@@ -36,7 +36,7 @@ class AutoRun:
         self.boy.wait_start_time = get_time()
 
     def exit(self, e):
-        pass
+        self.boy.state_machine.handle_state_event(('AutoRunDone', None))
 
     def do(self):
         if get_time() - self.boy.wait_start_time > 5.0:
@@ -139,9 +139,9 @@ class Boy:
             self.IDLE,
             {
                 self.SLEEP : {space_down : self.IDLE},
+                self.AUTORUN: {right_down: self.IDLE, left_down: self.IDLE, right_up: self.IDLE, left_up: self.IDLE, time_out: self.IDLE},
                 self.IDLE : {time_out : self.SLEEP, right_down : self.RUN, left_down : self.RUN, right_up : self.RUN, left_up : self.RUN, a_down : self.AUTORUN},
-                self.RUN : {right_up : self.IDLE, left_up : self.IDLE, right_down : self.IDLE, left_down : self.IDLE},
-                self.AUTORUN : {right_down : self.IDLE, left_down : self.IDLE, right_up : self.IDLE, left_up : self.IDLE, time_out : self.IDLE}
+                self.RUN : {right_up : self.IDLE, left_up : self.IDLE, right_down : self.IDLE, left_down : self.IDLE}
             }
         )
     def update(self):
