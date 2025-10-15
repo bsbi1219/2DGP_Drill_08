@@ -77,7 +77,6 @@ class Run:
         else: # face_dir == -1: # left
             self.boy.image.clip_draw(self.boy.frame * 100, 0, 100, 100, self.boy.x, self.boy.y, 100, 100)
 
-
 class Sleep:
 
     def __init__(self, boy):
